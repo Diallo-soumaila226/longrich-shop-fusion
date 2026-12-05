@@ -1,0 +1,270 @@
+import React, { useEffect, useState } from 'react';
+import {
+  adminSignIn,
+  adminSignOut,
+  listProducts,
+  listOrders,
+  saveProduct,
+  deleteProduct,
+  setOrderStatus
+} from '../lib/supabase';
+
+export default function AdminDashboard() {
+  const [user, setUser] = useState(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const [form, setForm] = useState({
+    name: '',
+    category: 'soins-corps',
+    description: '',
+    price: '',
+    image_url: '',
+    active: true
+  });
+
+  async function loadData() {
+    const [productData, orderData] = await Promise.all([
+      listProducts({ includeInactive: true }),
+      listOrders()
+    ]);
+
+    setProducts(productData);
+    setOrders(orderData);
+  }
+
+  useEffect(() => {
+    if (user) {
+      loadData().catch(error => setMessage(error.message));
+    }
+  }, [user]);
+
+  async function handleLogin(event) {
+    event.preventDefault();
+    setLoading(true);
+    setMessage('');
+
+    try {
+      const admin = await adminSignIn(email, password);
+      setUser(admin);
+      setMessage('Connexion réussie.');
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleSaveProduct(event) {
+    event.preventDefault();
+    setLoading(true);
+
+    try {
+      await saveProduct(form);
+      setForm({
+        name: '',
+        category: 'soins-corps',
+        description: '',
+        price: '',
+        image_url: '',
+        active: true
+      });
+      await loadData();
+      setMessage('Produit enregistré.');
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleDelete(id) {
+    if (!window.confirm('Supprimer ce produit ?')) return;
+
+    try {
+      await deleteProduct(id);
+      await loadData();
+      setMessage('Produit supprimé.');
+    } catch (error) {
+      setMessage(error.message);
+    }
+  }
+
+  async function handleStatus(id, status) {
+    try {
+      await setOrderStatus(id, status);
+      await loadData();
+      setMessage('Statut de la commande modifié.');
+    } catch (error) {
+      setMessage(error.message);
+    }
+  }
+
+  async function handleLogout() {
+    await adminSignOut();
+    setUser(null);
+    setProducts([]);
+    setOrders([]);
+  }
+
+  if (!user) {
+    return (
+      <section className="admin-section">
+        <div className="admin-login">
+          <h2>Administration Longrich Shop</h2>
+
+          <form onSubmit={handleLogin}>
+            <input
+              type="email"
+              placeholder="Adresse e-mail"
+              value={email}
+              onChange={event => setEmail(event.target.value)}
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              value={password}
+              onChange={event => setPassword(event.target.value)}
+              required
+            />
+
+            <button type="submit" disabled={loading}>
+              {loading ? 'Connexion...' : 'Se connecter'}
+            </button>
+          </form>
+
+          {message && <p>{message}</p>}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="admin-section">
+      <div className="admin-panel">
+        <div className="admin-toolbar">
+          <h2>Tableau de bord</h2>
+          <button onClick={handleLogout}>Déconnexion</button>
+        </div>
+
+        {message && <p>{message}</p>}
+
+        <h3>Ajouter un produit</h3>
+
+        <form className="product-form" onSubmit={handleSaveProduct}>
+          <input
+            placeholder="Nom du produit"
+            value={form.name}
+            onChange={event => setForm({
+              ...form,
+              name: event.target.value
+            })}
+            required
+          />
+
+          <select
+            value={form.category}
+            onChange={event => setForm({
+              ...form,
+              category: event.target.value
+            })}
+          >
+            <option value="hygiene-buccale">Hygiène bucco-dentaire</option>
+            <option value="savons-nettoyants">Savons et nettoyants</option>
+            <option value="soins-visage">Soins du visage</option>
+            <option value="soins-corps">Soins du corps</option>
+            <option value="soins-cheveux">Soins des cheveux</option>
+            <option value="nutrition">Nutrition</option>
+            <option value="the-boissons">Thés et boissons</option>
+            <option value="hygiene-intime">Hygiène intime</option>
+            <option value="bebe-famille">Bébé et famille</option>
+            <option value="maison">Maison</option>
+            <option value="bien-etre">Bien-être</option>
+          </select>
+
+          <textarea
+            placeholder="Description du produit"
+            value={form.description}
+            onChange={event => setForm({
+              ...form,
+              description: event.target.value
+            })}
+          />
+
+          <input
+            type="number"
+            min="0"
+            placeholder="Prix en FCFA"
+            value={form.price}
+            onChange={event => setForm({
+              ...form,
+              price: event.target.value
+            })}
+            required
+          />
+
+          <input
+            type="url"
+            placeholder="URL de l'image"
+            value={form.image_url}
+            onChange={event => setForm({
+              ...form,
+              image_url: event.target.value
+            })}
+          />
+
+          <button type="submit" disabled={loading}>
+            Enregistrer le produit
+          </button>
+        </form>
+
+        <h3>Produits ({products.length})</h3>
+
+        {products.map(product => (
+          <div className="admin-list" key={product.id}>
+            <span>{product.name} — {product.price} FCFA</span>
+            <button onClick={() => handleDelete(product.id)}>
+              Supprimer
+            </button>
+          </div>
+        ))}
+
+        <h3>Commandes ({orders.length})</h3>
+
+        {orders.map(order => (
+          <div className="order-row" key={order.id}>
+            <p>
+              <strong>{order.customer_name}</strong>
+              <br />
+              {order.phone}
+              <br />
+              {order.delivery_address}
+              <br />
+              Total : {order.total_amount} FCFA
+            </p>
+
+            <select
+              value={order.status}
+              onChange={event => handleStatus(
+                order.id,
+                event.target.value
+              )}
+            >
+              <option value="pending">En attente</option>
+              <option value="confirmed">Confirmée</option>
+              <option value="shipped">Expédiée</option>
+              <option value="delivered">Livrée</option>
+              <option value="cancelled">Annulée</option>
+            </select>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
