@@ -1,0 +1,63 @@
+
+import React from 'react';
+import {
+  Leaf,
+  ShoppingCart,
+  ShieldCheck
+} from 'lucide-react';
+
+import SearchBar from './SearchBar.jsx';
+
+export default function Header({
+  search,
+  setSearch,
+  totalItems,
+  onOpenCart,
+  onOpenAdmin
+}) {
+  return (
+    <>
+      <header className="header">
+        <a href="#accueil" className="brand">
+          <span className="brand-icon">
+            <Leaf />
+          </span>
+
+          <span>LONGRICH SHOP</span>
+        </a>
+
+        <SearchBar
+          value={search}
+          onChange={setSearch}
+        />
+
+        <div className="header-actions">
+          <button
+            type="button"
+            className="cart-button"
+            onClick={onOpenCart}
+          >
+            <ShoppingCart />
+            Panier ({totalItems})
+          </button>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={onOpenAdmin}
+            aria-label="Ouvrir l'espace administrateur"
+          >
+            <ShieldCheck />
+          </button>
+        </div>
+      </header>
+
+      <nav className="nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#livraison">Livraison</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </>
+  );
+}
