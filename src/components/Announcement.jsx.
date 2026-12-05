@@ -1,0 +1,27 @@
+
+import React from 'react';
+import { Truck, MessageCircle } from 'lucide-react';
+
+export default function Announcement() {
+  const whatsapp = (
+    import.meta.env.VITE_WHATSAPP_NUMBER || '22670713314'
+  ).replace(/\D/g, '');
+
+  return (
+    <div className="announcement">
+      <span>
+        <Truck size={15} />
+        Commandez facilement, livraison à confirmer
+      </span>
+
+      <a
+        href={`https://wa.me/${whatsapp}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <MessageCircle size={15} />
+        Besoin d'aide ?
+      </a>
+    </div>
+  );
+}
