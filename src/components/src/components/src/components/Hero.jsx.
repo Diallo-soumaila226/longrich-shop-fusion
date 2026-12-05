@@ -1,0 +1,37 @@
+
+import React from 'react';
+import { Leaf, ArrowRight } from 'lucide-react';
+
+export default function Hero() {
+  return (
+    <section className="hero" id="accueil">
+      <div className="hero-copy">
+        <span className="eyebrow">
+          BIENVENUE CHEZ LONGRICH SHOP
+        </span>
+
+        <h1>
+          Votre bien-être,
+          <br />
+          notre priorité.
+        </h1>
+
+        <p>
+          Découvrez notre sélection de produits Longrich
+          et commandez facilement depuis votre téléphone.
+        </p>
+
+        <a href="#catalogue" className="checkout-button">
+          Découvrir les produits
+          <ArrowRight size={18} />
+        </a>
+      </div>
+
+      <div className="hero-visual">
+        <Leaf size={95} />
+        <span>LONGRICH SHOP</span>
+        <p>Bien-être et qualité au quotidien</p>
+      </div>
+    </section>
+  );
+}
