@@ -1,0 +1,37 @@
+
+import { formatPrice, cleanPhoneNumber, getWhatsAppLink } from './format.js';
+
+const STORE_WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER || '22670713314';
+
+export function createOrderMessage({ customer, cart, total, orderId }) {
+  const lines = cart.map(item => {
+    const quantity = Number(item.qty);
+    const price = Number(item.price);
+
+    return `- ${item.name} x${quantity} : ${formatPrice(price * quantity)}`;
+  });
+
+  return [
+    'Bonjour Longrich Shop !',
+    '',
+    'Je souhaite passer cette commande :',
+    '',
+    ...lines,
+    '',
+    `Total : ${formatPrice(total)}`,
+    '',
+    `Nom : ${customer.name}`,
+    `Téléphone : ${customer.phone}`,
+    `Adresse de livraison : ${customer.address}`,
+    ...(orderId ? [`Référence : ${orderId}`] : []),
+    '',
+    'Merci de confirmer ma commande.'
+  ].join('\n');
+}
+
+export function createOrderWhatsAppLink(orderData) {
+  const message = createOrderMessage(orderData);
+  const number = cleanPhoneNumber(STORE_WHATSAPP);
+
+  return getWhatsAppLink(number, message);
+}
