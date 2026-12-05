@@ -1,0 +1,29 @@
+
+import React from 'react';
+import { Search, X } from 'lucide-react';
+
+export default function SearchBar({ value, onChange }) {
+  return (
+    <label className="searchbar">
+      <Search size={18} />
+
+      <input
+        type="search"
+        placeholder="Rechercher un produit..."
+        value={value}
+        onChange={event => onChange(event.target.value)}
+        aria-label="Rechercher un produit"
+      />
+
+      {value && (
+        <button
+          type="button"
+          onClick={() => onChange('')}
+          aria-label="Effacer la recherche"
+        >
+          <X size={17} />
+        </button>
+      )}
+    </label>
+  );
+}
