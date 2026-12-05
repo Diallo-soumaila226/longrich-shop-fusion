@@ -1,0 +1,53 @@
+
+import React from 'react';
+import { Plus, Leaf } from 'lucide-react';
+import { formatPrice } from '../lib/format.js';
+
+export default function ProductCard({
+  product,
+  categoryName,
+  onAdd
+}) {
+  const image = product.image_url || product.image || '';
+
+  return (
+    <article className="product-card">
+      <div className="product-photo">
+        {image ? (
+          <img
+            src={image}
+            alt={product.name}
+            className="product-image"
+            loading="lazy"
+          />
+        ) : (
+          <div className="product-placeholder">
+            <Leaf size={42} />
+          </div>
+        )}
+      </div>
+
+      <div className="product-info">
+        <span className="product-category">
+          {categoryName || 'Longrich'}
+        </span>
+
+        <h3>{product.name}</h3>
+
+        <p>{product.description || 'Découvrez ce produit Longrich.'}</p>
+
+        <div className="product-bottom">
+          <strong>{formatPrice(product.price)}</strong>
+
+          <button
+            type="button"
+            onClick={() => onAdd(product)}
+            aria-label={`Ajouter ${product.name} au panier`}
+          >
+            <Plus size={19} />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
