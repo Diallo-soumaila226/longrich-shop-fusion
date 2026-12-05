@@ -1,0 +1,34 @@
+
+export function searchProducts(products, searchTerm = '') {
+  const term = String(searchTerm).trim().toLowerCase();
+
+  if (!term) return products;
+
+  return products.filter(product => {
+    const name = String(product.name || '').toLowerCase();
+    const description = String(product.description || '').toLowerCase();
+    const category = String(product.category || '').toLowerCase();
+
+    return (
+      name.includes(term) ||
+      description.includes(term) ||
+      category.includes(term)
+    );
+  });
+}
+
+export function filterProducts(
+  products,
+  categoryId = 'all',
+  searchTerm = ''
+) {
+  let result = Array.isArray(products) ? products : [];
+
+  if (categoryId && categoryId !== 'all') {
+    result = result.filter(
+      product => product.category === categoryId
+    );
+  }
+
+  return searchProducts(result, searchTerm);
+}
