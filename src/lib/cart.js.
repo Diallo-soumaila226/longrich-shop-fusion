@@ -1,0 +1,56 @@
+
+export function addToCart(cart, product) {
+  const existing = cart.find(
+    item => String(item.id) === String(product.id)
+  );
+
+  if (existing) {
+    return cart.map(item =>
+      String(item.id) === String(product.id)
+        ? { ...item, qty: Number(item.qty) + 1 }
+        : item
+    );
+  }
+
+  return [
+    ...cart,
+    {
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      image: product.image_url || product.image || '',
+      qty: 1
+    }
+  ];
+}
+
+export function updateCartQuantity(cart, productId, change) {
+  return cart
+    .map(item =>
+      String(item.id) === String(productId)
+        ? { ...item, qty: Number(item.qty) + change }
+        : item
+    )
+    .filter(item => item.qty > 0);
+}
+
+export function removeFromCart(cart, productId) {
+  return cart.filter(
+    item => String(item.id) !== String(productId)
+  );
+}
+
+export function getCartTotal(cart) {
+  return cart.reduce(
+    (total, item) =>
+      total + Number(item.price) * Number(item.qty),
+    0
+  );
+}
+
+export function getCartItemCount(cart) {
+  return cart.reduce(
+    (total, item) => total + Number(item.qty),
+    0
+  );
+}
