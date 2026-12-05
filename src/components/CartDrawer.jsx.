@@ -1,0 +1,78 @@
+
+import React from 'react';
+import { X, ShoppingCart } from 'lucide-react';
+import CartItem from './CartItem.jsx';
+import CheckoutForm from './CheckoutForm.jsx';
+import { formatPrice } from '../lib/format.js';
+
+export default function CartDrawer({
+  open,
+  onClose,
+  cart,
+  total,
+  totalItems,
+  onUpdateQuantity,
+  onRemove,
+  customer,
+  setCustomer,
+  loading,
+  onSubmit
+}) {
+  if (!open) return null;
+
+  return (
+    <div className="drawer-backdrop" onClick={onClose}>
+      <aside
+        className="cart-drawer"
+        onClick={event => event.stopPropagation()}
+      >
+        <div className="drawer-heading">
+          <h2>
+            <ShoppingCart size={22} />
+            Mon panier ({totalItems})
+          </h2>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer le panier"
+          >
+            <X />
+          </button>
+        </div>
+
+        <div className="cart-lines">
+          {cart.length === 0 ? (
+            <p>Votre panier est vide.</p>
+          ) : (
+            cart.map(item => (
+              <CartItem
+                key={item.id}
+                item={item}
+                onUpdateQuantity={onUpdateQuantity}
+                onRemove={onRemove}
+              />
+            ))
+          )}
+        </div>
+
+        {cart.length > 0 && (
+          <>
+            <div className="checkout-total">
+              <span>Total du panier</span>
+              <strong>{formatPrice(total)}</strong>
+            </div>
+
+            <CheckoutForm
+              customer={customer}
+              setCustomer={setCustomer}
+              total={total}
+              loading={loading}
+              onSubmit={onSubmit}
+            />
+          </>
+        )}
+      </aside>
+    </div>
+  );
+}
