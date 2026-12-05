@@ -1,0 +1,44 @@
+
+import React from 'react';
+import { MessageCircle, Leaf, Truck } from 'lucide-react';
+
+const WHATSAPP = (
+  import.meta.env.VITE_WHATSAPP_NUMBER || '22670713314'
+).replace(/\D/g, '');
+
+export default function Footer() {
+  return (
+    <footer className="footer" id="contact">
+      <div>
+        <Leaf size={32} />
+        <h2>LONGRICH SHOP</h2>
+        <p>Votre bien-être, notre priorité.</p>
+      </div>
+
+      <div className="footer-services">
+        <p>
+          <Truck size={17} />
+          Commandes avec livraison
+        </p>
+
+        <p>
+          <MessageCircle size={17} />
+          Assistance et informations
+        </p>
+      </div>
+
+      <a
+        href={`https://wa.me/${WHATSAPP}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <MessageCircle size={18} />
+        Nous contacter sur WhatsApp
+      </a>
+
+      <p className="footer-copyright">
+        © {new Date().getFullYear()} Longrich Shop. Tous droits réservés.
+      </p>
+    </footer>
+  );
+}
