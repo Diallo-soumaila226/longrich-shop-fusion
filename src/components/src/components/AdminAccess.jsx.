@@ -1,0 +1,19 @@
+
+import React from 'react';
+import { ShieldCheck, Lock } from 'lucide-react';
+
+export default function AdminAccess({ onOpen }) {
+  return (
+    <button
+      type="button"
+      className="admin-access"
+      onClick={onOpen}
+      aria-label="Accéder à l'administration"
+      title="Espace administrateur"
+    >
+      <ShieldCheck size={19} />
+      <span>Administration</span>
+      <Lock size={14} />
+    </button>
+  );
+}
