@@ -1,0 +1,29 @@
+
+import React from 'react';
+import { LayoutGrid } from 'lucide-react';
+
+export default function CategoryFilter({
+  categories,
+  selectedCategory,
+  onSelect
+}) {
+  return (
+    <div className="category-row">
+      {categories.map(category => (
+        <button
+          key={category.id}
+          type="button"
+          className={
+            selectedCategory === category.id
+              ? 'category active'
+              : 'category'
+          }
+          onClick={() => onSelect(category.id)}
+        >
+          {category.id === 'all' && <LayoutGrid size={16} />}
+          {category.name}
+        </button>
+      ))}
+    </div>
+  );
+}
