@@ -1,0 +1,52 @@
+
+export function validateCustomer(customer) {
+  const errors = [];
+
+  if (!customer?.name?.trim()) {
+    errors.push('Veuillez saisir votre nom complet.');
+  }
+
+  const phone = String(customer?.phone || '').replace(/\D/g, '');
+
+  if (phone.length < 8 || phone.length > 15) {
+    errors.push('Veuillez saisir un numéro de téléphone valide.');
+  }
+
+  if (!customer?.address?.trim()) {
+    errors.push('Veuillez saisir votre adresse de livraison.');
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors
+  };
+}
+
+export function validateCart(cart) {
+  if (!Array.isArray(cart) || cart.length === 0) {
+    return {
+      valid: false,
+      error: 'Votre panier est vide.'
+    };
+  }
+
+  const invalidItem = cart.some(item =>
+    !item.name ||
+    !Number.isFinite(Number(item.price)) ||
+    Number(item.price) < 0 ||
+    !Number.isInteger(Number(item.qty)) ||
+    Number(item.qty) < 1
+  );
+
+  if (invalidItem) {
+    return {
+      valid: false,
+      error: 'Un produit de votre panier contient des informations invalides.'
+    };
+  }
+
+  return {
+    valid: true,
+    error: ''
+  };
+}
