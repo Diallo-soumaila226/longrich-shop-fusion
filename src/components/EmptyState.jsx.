@@ -1,0 +1,28 @@
+
+import React from 'react';
+import { Search, ShoppingBag } from 'lucide-react';
+
+export default function EmptyState({
+  title = 'Aucun produit disponible',
+  message = 'Les produits apparaîtront ici dès leur ajout.',
+  onReset,
+  resetLabel = 'Voir tous les produits'
+}) {
+  return (
+    <div className="empty-state">
+      <div className="empty-state-icon">
+        <ShoppingBag size={38} />
+        <Search size={19} />
+      </div>
+
+      <h3>{title}</h3>
+      <p>{message}</p>
+
+      {onReset && (
+        <button type="button" onClick={onReset}>
+          {resetLabel}
+        </button>
+      )}
+    </div>
+  );
+}
