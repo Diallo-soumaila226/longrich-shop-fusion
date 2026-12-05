@@ -1,0 +1,36 @@
+
+export const STORE_NAME = 'LONGRICH SHOP';
+
+export const STORE_DESCRIPTION =
+  'Votre bien-être, notre priorité.';
+
+export const STORE_WHATSAPP = (
+  import.meta.env.VITE_WHATSAPP_NUMBER || '22670713314'
+).replace(/\D/g, '');
+
+export const STORE_CURRENCY = 'FCFA';
+
+export const ORDER_STATUSES = [
+  {
+    value: 'pending',
+    label: 'En attente'
+  },
+  {
+    value: 'confirmed',
+    label: 'Confirmée'
+  },
+  {
+    value: 'shipped',
+    label: 'Expédiée'
+  },
+  {
+    value: 'delivered',
+    label: 'Livrée'
+  },
+  {
+    value: 'cancelled',
+    label: 'Annulée'
+  }
+];
+
+export const DEFAULT_CATEGORY = 'all';
