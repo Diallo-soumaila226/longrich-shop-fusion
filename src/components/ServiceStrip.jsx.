@@ -1,0 +1,45 @@
+
+import React from 'react';
+import {
+  Truck,
+  MessageCircle,
+  ShieldCheck
+} from 'lucide-react';
+
+const services = [
+  {
+    icon: Truck,
+    title: 'Livraison',
+    description: 'Organisation de la livraison de vos commandes.'
+  },
+  {
+    icon: MessageCircle,
+    title: 'Assistance WhatsApp',
+    description: 'Contactez-nous facilement pour vos questions.'
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Suivi des commandes',
+    description: 'Suivez la confirmation et le traitement de votre commande.'
+  }
+];
+
+export default function ServiceStrip() {
+  return (
+    <section className="service-strip" id="livraison">
+      {services.map((service, index) => {
+        const Icon = service.icon;
+
+        return (
+          <div key={index}>
+            <Icon size={23} />
+            <span>
+              <strong>{service.title}</strong>
+              <small>{service.description}</small>
+            </span>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
