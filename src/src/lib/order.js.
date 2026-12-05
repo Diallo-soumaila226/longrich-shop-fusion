@@ -1,0 +1,39 @@
+
+import { validateCart, validateCustomer } from './validation.js';
+
+export function calculateOrderTotal(cart) {
+  return cart.reduce((total, item) => {
+    return total + Number(item.price) * Number(item.qty);
+  }, 0);
+}
+
+export function prepareOrder({ customer, cart }) {
+  const customerCheck = validateCustomer(customer);
+  const cartCheck = validateCart(cart);
+
+  if (!customerCheck.valid) {
+    throw new Error(customerCheck.errors.join('\n'));
+  }
+
+  if (!cartCheck.valid) {
+    throw new Error(cartCheck.error);
+  }
+
+  const items = cart.map(item => ({
+    id: item.id,
+    name: String(item.name),
+    price: Number(item.price),
+    quantity: Number(item.qty)
+  }));
+
+  return {
+    customer: {
+      name: customer.name.trim(),
+      phone: customer.phone.trim(),
+      address: customer.address.trim()
+    },
+    items,
+    total: calculateOrderTotal(cart),
+    status: 'pending'
+  };
+}
