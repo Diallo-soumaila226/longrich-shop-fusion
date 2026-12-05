@@ -1,0 +1,18 @@
+
+import React from 'react';
+import { LoaderCircle, Leaf } from 'lucide-react';
+
+export default function Loading({
+  message = 'Chargement de la boutique...'
+}) {
+  return (
+    <div className="loading-state" role="status" aria-live="polite">
+      <div className="loading-icon">
+        <Leaf size={30} />
+        <LoaderCircle size={18} className="loading-spinner" />
+      </div>
+
+      <p>{message}</p>
+    </div>
+  );
+}
