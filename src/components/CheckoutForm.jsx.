@@ -1,0 +1,86 @@
+
+import React from 'react';
+import { Truck, MessageCircle } from 'lucide-react';
+import { formatPrice } from '../lib/format.js';
+import { validateCustomer } from '../lib/validation.js';
+
+export default function CheckoutForm({
+  customer,
+  setCustomer,
+  total,
+  loading,
+  onSubmit
+}) {
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    const result = validateCustomer(customer);
+
+    if (!result.valid) {
+      alert(result.errors.join('\n'));
+      return;
+    }
+
+    onSubmit(event);
+  }
+
+  return (
+    <form className="checkout" onSubmit={handleSubmit}>
+      <h3>Informations de livraison</h3>
+
+      <input
+        type="text"
+        placeholder="Votre nom complet"
+        value={customer.name}
+        onChange={event =>
+          setCustomer({ ...customer, name: event.target.value })
+        }
+        required
+      />
+
+      <input
+        type="tel"
+        placeholder="Votre numéro de téléphone"
+        value={customer.phone}
+        onChange={event =>
+          setCustomer({ ...customer, phone: event.target.value })
+        }
+        required
+      />
+
+      <textarea
+        placeholder="Votre adresse de livraison"
+        value={customer.address}
+        onChange={event =>
+          setCustomer({ ...customer, address: event.target.value })
+        }
+        required
+      />
+
+      <div className="checkout-total">
+        <span>Total de la commande</span>
+        <strong>{formatPrice(total)}</strong>
+      </div>
+
+      <button
+        type="submit"
+        className="checkout-button"
+        disabled={loading}
+      >
+        {loading ? (
+          'Préparation...'
+        ) : (
+          <>
+            <MessageCircle size={18} />
+            Commander sur WhatsApp
+          </>
+        )}
+      </button>
+
+      <p className="checkout-note">
+        <Truck size={16} />
+        Les informations de livraison seront transmises pour confirmation.
+      </p>
+    </form>
+  );
+}
