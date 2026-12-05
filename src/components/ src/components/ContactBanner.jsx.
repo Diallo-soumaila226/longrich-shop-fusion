@@ -1,0 +1,39 @@
+
+import React from 'react';
+import { MessageCircle, ArrowRight } from 'lucide-react';
+
+const WHATSAPP = (
+  import.meta.env.VITE_WHATSAPP_NUMBER || '22670713314'
+).replace(/\D/g, '');
+
+export default function ContactBanner() {
+  const message = encodeURIComponent(
+    'Bonjour Longrich Shop, je souhaite obtenir des informations sur vos produits.'
+  );
+
+  return (
+    <section className="contact-banner">
+      <div>
+        <span className="eyebrow">BESOIN D'INFORMATIONS ?</span>
+
+        <h2>Nous sommes à votre écoute.</h2>
+
+        <p>
+          Une question sur un produit ou une livraison ?
+          Écrivez-nous directement sur WhatsApp.
+        </p>
+      </div>
+
+      <a
+        href={`https://wa.me/${WHATSAPP}?text=${message}`}
+        target="_blank"
+        rel="noreferrer"
+        className="checkout-button"
+      >
+        <MessageCircle size={19} />
+        Contacter la boutique
+        <ArrowRight size={18} />
+      </a>
+    </section>
+  );
+}
