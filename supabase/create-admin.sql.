@@ -1,0 +1,11 @@
+
+-- LONGRICH SHOP V3
+-- ATTRIBUTION DU ROLE ADMINISTRATEUR
+
+INSERT INTO public.user_roles (user_id, role)
+VALUES (
+  'REMPLACE_PAR_TON_UUID_SUPABASE',
+  'admin'
+)
+ON CONFLICT (user_id)
+DO UPDATE SET role = 'admin';
