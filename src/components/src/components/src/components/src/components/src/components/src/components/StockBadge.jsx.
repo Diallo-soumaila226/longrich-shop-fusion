@@ -1,0 +1,48 @@
+
+import React from 'react';
+import {
+  CheckCircle,
+  AlertTriangle,
+  XCircle
+} from 'lucide-react';
+
+export default function StockBadge({
+  stock = 0,
+  lowStockLimit = 5
+}) {
+  const quantity = Math.max(0, Number(stock) || 0);
+
+  let status;
+
+  if (quantity === 0) {
+    status = {
+      label: 'Rupture de stock',
+      className: 'out-of-stock',
+      Icon: XCircle
+    };
+  } else if (quantity <= lowStockLimit) {
+    status = {
+      label: 'Stock limité',
+      className: 'low-stock',
+      Icon: AlertTriangle
+    };
+  } else {
+    status = {
+      label: 'Disponible',
+      className: 'in-stock',
+      Icon: CheckCircle
+    };
+  }
+
+  const Icon = status.Icon;
+
+  return (
+    <span
+      className={`stock-badge ${status.className}`}
+      role="status"
+    >
+      <Icon size={16} />
+      {status.label}
+    </span>
+  );
+}
