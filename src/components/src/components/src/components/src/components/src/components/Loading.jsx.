@@ -1,0 +1,31 @@
+
+import React from 'react';
+import { Leaf, LoaderCircle } from 'lucide-react';
+
+export default function Loading({
+  message = 'Chargement de Longrich Shop...',
+  fullScreen = false
+}) {
+  return (
+    <div
+      className={`loading-container ${fullScreen ? 'loading-fullscreen' : ''}`}
+      role="status"
+      aria-live="polite"
+    >
+      <div className="loading-content">
+        <div className="loading-logo">
+          <Leaf size={34} />
+        </div>
+
+        <LoaderCircle
+          size={30}
+          className="loading-spinner"
+        />
+
+        <h3>{message}</h3>
+
+        <p>Merci de patienter quelques instants.</p>
+      </div>
+    </div>
+  );
+}
