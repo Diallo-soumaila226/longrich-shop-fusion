@@ -1,0 +1,52 @@
+
+import React from 'react';
+import { Tag } from 'lucide-react';
+
+export default function PriceTag({
+  price,
+  oldPrice,
+  currency = 'FCFA',
+  showDiscount = true
+}) {
+  const formatPrice = (value) =>
+    new Intl.NumberFormat('fr-FR', {
+      maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+
+  const currentPrice = Number(price) || 0;
+  const previousPrice = Number(oldPrice) || 0;
+
+  const hasDiscount =
+    previousPrice > currentPrice && currentPrice > 0;
+
+  const discount = hasDiscount
+    ? Math.round(
+        ((previousPrice - currentPrice) / previousPrice) * 100
+      )
+    : 0;
+
+  return (
+    <div className="price-tag">
+      <div className="price-tag-current">
+        <Tag size={17} />
+        <strong>
+          {formatPrice(currentPrice)} {currency}
+        </strong>
+      </div>
+
+      {hasDiscount && (
+        <div className="price-tag-promotion">
+          <del>
+            {formatPrice(previousPrice)} {currency}
+          </del>
+
+          {showDiscount && (
+            <span className="price-discount">
+              -{discount}%
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
