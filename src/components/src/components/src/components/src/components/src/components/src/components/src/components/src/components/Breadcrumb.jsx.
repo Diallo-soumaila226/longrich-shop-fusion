@@ -1,0 +1,76 @@
+
+import React from 'react';
+import { ChevronRight, Home } from 'lucide-react';
+
+export default function Breadcrumb({
+  items = [],
+  onNavigate,
+  homeLabel = 'Accueil',
+  className = '',
+}) {
+  const allItems = [
+    { label: homeLabel, href: '/', isHome: true },
+    ...items,
+  ];
+
+  return (
+    <nav
+      aria-label="Fil d’Ariane"
+      className={`w-full ${className}`}
+    >
+      <ol className="flex flex-wrap items-center gap-2 text-sm">
+        {allItems.map((item, index) => {
+          const isLast = index === allItems.length - 1;
+
+          return (
+            <li
+              key={`${item.label}-${index}`}
+              className="flex items-center gap-2"
+            >
+              {index > 0 && (
+                <ChevronRight
+                  size={15}
+                  className="text-gray-400"
+                  aria-hidden="true"
+                />
+              )}
+
+              {isLast ? (
+                <span
+                  aria-current="page"
+                  className="font-semibold text-green-700"
+                >
+                  {item.isHome && (
+                    <Home
+                      size={15}
+                      className="inline mr-1"
+                    />
+                  )}
+                  {item.label}
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onNavigate) {
+                      onNavigate(item);
+                    }
+                  }}
+                  className="text-gray-500 transition-colors hover:text-green-700"
+                >
+                  {item.isHome && (
+                    <Home
+                      size={15}
+                      className="inline mr-1"
+                    />
+                  )}
+                  {item.label}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
