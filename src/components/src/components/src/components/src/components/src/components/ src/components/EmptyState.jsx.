@@ -1,0 +1,35 @@
+
+import React from 'react';
+import { SearchX, ShoppingBag, RefreshCw } from 'lucide-react';
+
+export default function EmptyState({
+  title = 'Aucun produit trouvé',
+  message = 'Nous n’avons trouvé aucun produit correspondant à votre recherche.',
+  buttonText = 'Voir les produits',
+  onAction,
+  type = 'search'
+}) {
+  const Icon = type === 'products' ? ShoppingBag : SearchX;
+
+  return (
+    <div className="empty-state" role="status">
+      <div className="empty-state-icon">
+        <Icon size={48} />
+      </div>
+
+      <h2>{title}</h2>
+
+      <p>{message}</p>
+
+      {onAction && (
+        <button
+          type="button"
+          onClick={onAction}
+        >
+          <RefreshCw size={17} />
+          {buttonText}
+        </button>
+      )}
+    </div>
+  );
+}
