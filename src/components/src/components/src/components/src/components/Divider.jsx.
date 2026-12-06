@@ -1,0 +1,22 @@
+
+import React from 'react';
+
+export default function Divider({
+  variant = 'default',
+  spacing = 'medium',
+  label = ''
+}) {
+  return (
+    <div
+      className={`section-divider divider-${variant} divider-${spacing}`}
+      role="separator"
+      aria-label={label || undefined}
+    >
+      {label && (
+        <span className="section-divider-label">
+          {label}
+        </span>
+      )}
+    </div>
+  );
+}
