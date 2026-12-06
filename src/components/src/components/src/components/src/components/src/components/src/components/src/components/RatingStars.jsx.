@@ -1,0 +1,37 @@
+
+import React from 'react';
+import { Star } from 'lucide-react';
+
+export default function RatingStars({
+  rating = 0,
+  maxRating = 5,
+  showValue = true,
+  size = 18
+}) {
+  const maximum = Math.max(1, Math.min(10, Number(maxRating) || 5));
+  const value = Math.max(0, Math.min(maximum, Number(rating) || 0));
+
+  return (
+    <div
+      className="rating-stars"
+      role="img"
+      aria-label={`Note de ${value} sur ${maximum}`}
+    >
+      <div className="rating-stars-icons">
+        {Array.from({ length: maximum }, (_, index) => (
+          <Star
+            key={index}
+            size={size}
+            fill={index < Math.round(value) ? 'currentColor' : 'none'}
+          />
+        ))}
+      </div>
+
+      {showValue && (
+        <span className="rating-stars-value">
+          {value.toFixed(1)} / {maximum}
+        </span>
+      )}
+    </div>
+  );
+}
